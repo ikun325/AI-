@@ -482,6 +482,30 @@ function openSheet(title, content) {
   if (!sheetDialog.open) sheetDialog.showModal();
 }
 
+const installButton = document.querySelector("#install-iphone");
+const appDisplay = window.matchMedia("(display-mode: standalone)");
+const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
+
+function syncAppDisplay() {
+  const standalone = appDisplay.matches || navigator.standalone === true;
+  document.documentElement.dataset.appDisplay = standalone ? "standalone" : "browser";
+  installButton.hidden = !isIPhone || standalone;
+}
+
+syncAppDisplay();
+appDisplay.addEventListener?.("change", syncAppDisplay);
+installButton.addEventListener("click", () => {
+  openSheet(
+    "添加到 iPhone 主屏幕",
+    `<ol class="iphone-install-steps">
+      <li>在 Safari 打开 Nuvia，然后点「分享」。</li>
+      <li>选择「添加到主屏幕」。</li>
+      <li>如果看到「作为网页 App 打开」，请开启，然后点「添加」。</li>
+    </ol>
+    <button type="button" class="primary-button sheet-button" data-close-sheet>知道了</button>`,
+  );
+});
+
 function openCollection(kind) {
   const ids = kind === "favorites" ? favorites : kind === "uploads" ? products.filter((item) => item.id.startsWith("custom-")).map((item) => item.id) : history;
   openSheet(
