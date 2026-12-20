@@ -92,9 +92,15 @@ function createServer(c = config(), transport, mail = require('./mail').mailServ
   const client = createModelClient({config:{...c, enabled, provider:'openai-compatible',localEnabled:false},
     fetch:transport || (async (url,opts,ms) => {
       const r = await fetch(url,{...opts,method:'POST',redirect:'error',signal:AbortSignal.timeout(ms || 20000)});
-      if (!r.ok) throw Error('upstream');
+      if (!r.ok) {
+        console.warn("Model upstream HTTP status:", r.status);
+        throw Error('upstream');
+      }
       const payload = await r.json();
-      if (payload.choices?.[0]?.finish_reason === 'length') throw Error('truncated');
+      if (payload.choices?.[0]?.finish_reason === 'length') {
+        console.warn("Model reply exceeded its output limit");
+        throw Error('truncated');
+      }
       return {json:async()=>payload};
     })});
   client.setAllowedInterests(interests.map(x=>x.name));

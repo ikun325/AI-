@@ -98,6 +98,10 @@
     if (cfg.apiKey) headers.Authorization = 'Bearer ' + cfg.apiKey;
     var body = { model: cfg.model, messages: messages, temperature: opts.temperature == null ? 0.2 : opts.temperature };
     if (/glm-4\.[56]/i.test(String(cfg.model || ''))) body.thinking = { type: 'disabled' };
+    if (/^qwen3\.8-(?:flash|max)(?:-|$)/i.test(cfg.model || '') &&
+        /\.aliyuncs\.com$/.test(new URL(url).hostname)) {
+      body.enable_thinking = false;
+    }
     if (opts.json) body.response_format = { type: 'json_object' };
     if (opts.maxTokens) body.max_tokens = opts.maxTokens;
     return (doFetch || fetchImpl)(url, { headers: headers, body: JSON.stringify(body) }, cfg.timeoutMs)
