@@ -70,7 +70,7 @@
   }
   let llmConfigCache = null;
   function paintService() {
-    document.querySelector("#ai-service").textContent = "AI 设置";
+    document.querySelector("#ai-service").textContent = "在线 AI";
     const cloudToggle = document.querySelector("#cloud-enabled");
     if (cloudToggle) {
       cloudToggle.disabled = !rt.getService().enabled;
@@ -190,6 +190,13 @@
     }
   }
   function openService() {
+    if (document.documentElement.dataset.hosting === "static") {
+      sheet(
+        "在线 AI",
+        '<p class="sheet-copy">请到完整版开启文字问答和拍照识别。</p><a class="primary-button sheet-button" href="https://nuvia-production-19723565.up.railway.app/#ai">打开 Nuvia 完整版 ↗</a>',
+      );
+      return;
+    }
     const status = rt.getService();
     const initialPreset = status.preset === "zhipu" ? "zhipu" : "dashscope";
     sheet(
