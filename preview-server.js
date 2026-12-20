@@ -10,10 +10,18 @@ const {
   createServer: createOriginalApi,
 } = require("./server-lib/original/server");
 const { attachRealtimeRelay } = require("./server-lib/realtime-relay");
+const { createCloudAccess } = require("./server-lib/cloud-access");
 
 const root = __dirname;
-const port = Number(process.env.NUVIA_PREVIEW_PORT || 8788);
-const privateDir = path.join(root, "private");
+const hosted = process.env.NUVIA_DEPLOYED === "1";
+const port = Number(process.env.PORT || process.env.NUVIA_PREVIEW_PORT || 8788);
+const privateDir = path.resolve(process.env.NUVIA_DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(root, "private"));
+const cloudAccess = hosted ? createCloudAccess(process.env.NUVIA_ACCESS_CODE) : null;
+if (hosted && process.env.RAILWAY_PUBLIC_DOMAIN) {
+  const domain = process.env.RAILWAY_PUBLIC_DOMAIN;
+  process.env.NUVIA_HOSTS = [process.env.NUVIA_HOSTS, domain].filter(Boolean).join(",");
+  process.env.NUVIA_ORIGINS = [process.env.NUVIA_ORIGINS, "https://" + domain].filter(Boolean).join(",");
+}
 const accounts = accountService({
   store: path.join(privateDir, "accounts.json"),
 });
@@ -124,7 +132,12 @@ function normalizeStoredConfig(raw) {
   };
 }
 
-let modelConfig = normalizeStoredConfig(readJsonSafe(modelFile) || {});
+let modelConfig = normalizeStoredConfig(
+  hosted ? JSON.parse(process.env.NUVIA_MODEL_CONFIG || "{}") : readJsonSafe(modelFile) || {},
+);
+if (hosted && !modelConfig.enabled) {
+  throw new Error("Configure the server-side AI model before enabling deployment.");
+}
 let originalApi = createOriginalApi(modelConfig, undefined, mail, accounts);
 
 function reloadModelConfig(nextConfig) {
@@ -253,6 +266,8 @@ const server = http.createServer(async (request, response) => {
     });
     response.end(JSON.stringify(data));
   };
+  if (request.method === "GET" && request.url === "/api/health")
+    return json(200, { ok: true });
   const host = request.headers.host;
   const extraHosts = (process.env.NUVIA_HOSTS || "")
     .split(",")
@@ -282,6 +297,39 @@ const server = http.createServer(async (request, response) => {
     return json(400, { ok: false });
   }
 
+  if (cloudAccess) {
+    const unlocked = cloudAccess.authorized(request);
+    if (route === "/api/access" && request.method === "POST") {
+      if (!origin || origin !== "https://" + host)
+        return json(403, { ok: false, message: "请从 Nuvia 页面开启 AI。" });
+      if (!cloudAccess.canTryCode())
+        return json(429, { ok: false, message: "尝试次数过多，请稍后再试。" });
+      try {
+        const data = await readJsonBody(request, 2048);
+        const cookie = cloudAccess.startSession(data?.code);
+        if (!cookie) return json(401, { ok: false, message: "体验码不正确。" });
+        response.setHeader("Set-Cookie", cookie);
+        return json(200, { ok: true });
+      } catch {
+        return json(400, { ok: false, message: "请重新输入体验码。" });
+      }
+    }
+
+    if (route === "/api/status" && request.method === "GET") {
+      return json(200, unlocked
+        ? { ...buildStatus(), managed: true, accessRequired: false }
+        : { enabled: false, realtimeReady: false, managed: true, accessRequired: true });
+    }
+
+    if (route === "/api/llm/config" || route === "/api/llm/test")
+      return json(403, { ok: false, message: "网页版的模型由服务端配置。" });
+
+    if (cloudAccess.isProtected(route, request.method) && !unlocked)
+      return json(401, { ok: false, message: "请先在 AI 页面输入体验码。" });
+
+    if (cloudAccess.isMetered(route) && request.method === "POST" && !cloudAccess.allowText())
+      return json(429, { ok: false, message: "AI 正在忙，请稍后再试。" });
+  }
   if (route === "/api/status" && request.method === "GET") {
     return json(200, buildStatus());
   }
@@ -525,9 +573,10 @@ const server = http.createServer(async (request, response) => {
 attachRealtimeRelay(server, {
   port,
   getConfig: () => modelConfig,
+  cloudAccess,
 });
 
-const bindHost = process.env.NUVIA_BIND || "127.0.0.1";
+const bindHost = process.env.NUVIA_BIND || (hosted ? "0.0.0.0" : "127.0.0.1");
 server.listen(port, bindHost, () => {
   console.log(`Nuvia independent preview http://${bindHost}:${port}`);
 });

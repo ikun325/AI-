@@ -191,6 +191,9 @@ function attachRealtimeRelay(server, options) {
     if (route !== "/api/realtime") {
       return reject(404, "Not Found");
     }
+    if (options.cloudAccess && (!origin || !options.cloudAccess.authorized(req))) {
+      return reject(401, "Unauthorized");
+    }
     const wsKey = req.headers["sec-websocket-key"];
     if (!wsKey || typeof wsKey !== "string") {
       return reject(400, "Bad WebSocket Request");
@@ -204,6 +207,9 @@ function attachRealtimeRelay(server, options) {
       return reject(503, "Realtime Not Configured");
     }
 
+    if (options.cloudAccess && !options.cloudAccess.allowRealtime()) {
+      return reject(429, "Too Many Requests");
+    }
     const accept = crypto
       .createHash("sha1")
       .update(wsKey + WS_GUID)
@@ -220,10 +226,13 @@ function attachRealtimeRelay(server, options) {
     const client = createServerSocket(socket);
     const pendingToUpstream = [];
     let upstream = null;
+    const durationLimit = options.cloudAccess ? setTimeout(cleanup, 5 * 60 * 1000) : null;
+    durationLimit?.unref();
 
     function cleanup() {
       if (cleaned) return;
       cleaned = true;
+      clearTimeout(durationLimit);
       activeSessions = Math.max(0, activeSessions - 1);
       if (upstream) {
         try {

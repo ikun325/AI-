@@ -13,5 +13,8 @@
   "devDependencies": {
     "esbuild": "0.27.2"
   },
-  "name": "nuvia"
+  "name": "nuvia",
+  "engines": {
+    "node": "24.x"
+  }
 }

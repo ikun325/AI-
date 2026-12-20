@@ -1,7 +1,7 @@
 "use strict";
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `nuvia-illustration-shell-${SCOPE.pathname}-`;
-const CACHE = `${CACHE_PREFIX}v57`;
+const CACHE = `${CACHE_PREFIX}v58`;
 const SHELL = [
   "./assets/nuvia-icon-192.png",
   "./assets/nuvia-icon-512.png",

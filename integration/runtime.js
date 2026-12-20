@@ -378,6 +378,7 @@
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.ok !== true) {
+        if (response.status === 401 && service.managed) void refreshService();
         const error = new Error(
           data.message ||
             (response.status === 422
@@ -510,6 +511,8 @@
       const status = await response.json();
       service = {
         enabled: status.enabled === true,
+        managed: status.managed === true,
+        accessRequired: status.accessRequired === true,
         service: typeof status.service === "string" ? status.service : "",
         preset: typeof status.preset === "string" ? status.preset : "custom",
         presetLabel:
