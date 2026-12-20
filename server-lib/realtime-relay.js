@@ -192,7 +192,7 @@ function attachRealtimeRelay(server, options) {
     if (route !== "/api/realtime") {
       return reject(404, "Not Found");
     }
-    if (options.cloudAccess && (!origin || !options.cloudAccess.authorized(req))) {
+    if (options.cloudAccess && (!origin || (!options.publicAi && !options.cloudAccess.authorized(req)))) {
       return reject(401, "Unauthorized");
     }
     const wsKey = req.headers["sec-websocket-key"];

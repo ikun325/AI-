@@ -411,6 +411,21 @@
     currentTranscript = "";
     syncUi("正在准备麦克风与实时通道…");
 
+    // Unlock WebAudio output inside the user gesture for iOS Safari.
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && !outputCtx) {
+        try {
+          outputCtx = new AudioCtx({ sampleRate: OUTPUT_SAMPLE_RATE });
+        } catch {
+          outputCtx = new AudioCtx();
+        }
+      }
+      if (outputCtx && outputCtx.state === "suspended") {
+        outputCtx.resume().catch(() => {});
+      }
+    } catch {}
+
     try {
       if (options.withCamera && typeof startMedia === "function") {
         const video = document.querySelector("#camera-video");
@@ -431,8 +446,11 @@
       return false;
     }
 
-    const proto = location.protocol === "https:" ? "wss:" : "ws:";
-    const wsUrl = `${proto}//${location.host}/api/realtime`;
+    const apiBase = (document.documentElement.dataset.apiBase || "").replace(/\/+$/, "");
+    const wsBase = apiBase
+      ? apiBase.replace(/^https:/, "wss:").replace(/^http:/, "ws:")
+      : `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}`;
+    const wsUrl = `${wsBase}/api/realtime`;
     try {
       ws = new WebSocket(wsUrl);
     } catch (err) {

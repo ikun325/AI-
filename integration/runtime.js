@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  const apiBase = (document.documentElement.dataset.apiBase || "").replace(/\/+$/, "");
+  const apiUrl = (path) => apiBase + path;
   const cfg = window.NuviaConfig;
   const engine = window.SAEngine.createEngine(cfg);
   const tools = window.SACTools.createTools({ engine, cfg });
@@ -368,7 +370,7 @@
     else signal?.addEventListener("abort", onAbort, { once: true });
     const timer = setTimeout(() => controller.abort(), 26000);
     try {
-      const response = await fetch("/api/" + route, {
+      const response = await fetch(apiUrl("/api/" + route), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -507,7 +509,7 @@
   }
   async function refreshService(options = {}) {
     try {
-      const response = await fetch("/api/status", { cache: "no-store" });
+      const response = await fetch(apiUrl("/api/status"), { cache: "no-store" });
       const status = await response.json();
       service = {
         enabled: status.enabled === true,

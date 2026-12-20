@@ -1892,10 +1892,6 @@ button:active {
   }
 }
 
-.hero-illustration img,
-.ai-reference-art img {
-  filter: url(#ink-illustration);
-}
 .hero-illustration {
   clip-path: none;
 }

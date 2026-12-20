@@ -14,6 +14,7 @@ const { createCloudAccess } = require("./server-lib/cloud-access");
 
 const root = __dirname;
 const hosted = process.env.NUVIA_DEPLOYED === "1";
+const publicAi = hosted && process.env.NUVIA_PUBLIC_AI === "1";
 const port = Number(process.env.PORT || process.env.NUVIA_PREVIEW_PORT || 8788);
 const privateDir = path.resolve(process.env.NUVIA_DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(root, "private"));
 const cloudAccess = hosted ? createCloudAccess(process.env.NUVIA_ACCESS_CODE) : null;
@@ -290,6 +291,18 @@ const server = http.createServer(async (request, response) => {
     ...extraOrigins,
   ]);
   if (origin && !allowedOrigins.has(origin)) return json(403, { ok: false });
+  if (origin && allowedOrigins.has(origin)) {
+    response.setHeader("Access-Control-Allow-Origin", origin);
+    response.setHeader("Vary", "Origin");
+    response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    response.setHeader("Access-Control-Max-Age", "86400");
+  }
+  if (request.method === "OPTIONS") {
+    response.writeHead(204);
+    response.end();
+    return;
+  }
   let route;
   try {
     route = decodeURIComponent(new URL(request.url, "http://" + host).pathname);
@@ -299,8 +312,9 @@ const server = http.createServer(async (request, response) => {
 
   if (cloudAccess) {
     const unlocked = cloudAccess.authorized(request);
+    const aiOriginAllowed = publicAi && Boolean(origin && allowedOrigins.has(origin));
     if (route === "/api/access" && request.method === "POST") {
-      if (!origin || origin !== "https://" + host)
+      if (!origin || !allowedOrigins.has(origin))
         return json(403, { ok: false, message: "请从 Nuvia 页面开启 AI。" });
       if (!cloudAccess.canTryCode())
         return json(429, { ok: false, message: "尝试次数过多，请稍后再试。" });
@@ -316,7 +330,7 @@ const server = http.createServer(async (request, response) => {
     }
 
     if (route === "/api/status" && request.method === "GET") {
-      return json(200, unlocked
+      return json(200, (unlocked || publicAi)
         ? { ...buildStatus(), managed: true, accessRequired: false }
         : { enabled: false, realtimeReady: false, managed: true, accessRequired: true });
     }
@@ -324,10 +338,11 @@ const server = http.createServer(async (request, response) => {
     if (route === "/api/llm/config" || route === "/api/llm/test")
       return json(403, { ok: false, message: "网页版的模型由服务端配置。" });
 
-    if (cloudAccess.isProtected(route, request.method) && !unlocked)
+    const isAiRoute = cloudAccess.isMetered(route);
+    if (cloudAccess.isProtected(route, request.method) && !unlocked && !(isAiRoute && aiOriginAllowed))
       return json(401, { ok: false, message: "请先在 AI 页面输入体验码。" });
 
-    if (cloudAccess.isMetered(route) && request.method === "POST" && !cloudAccess.allowText())
+    if (isAiRoute && request.method === "POST" && !cloudAccess.allowText())
       return json(429, { ok: false, message: "AI 正在忙，请稍后再试。" });
   }
   if (route === "/api/status" && request.method === "GET") {
@@ -574,6 +589,7 @@ attachRealtimeRelay(server, {
   port,
   getConfig: () => modelConfig,
   cloudAccess,
+  publicAi,
 });
 
 const bindHost = process.env.NUVIA_BIND || (hosted ? "0.0.0.0" : "127.0.0.1");

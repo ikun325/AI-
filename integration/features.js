@@ -308,7 +308,8 @@
     button.disabled = true;
     error.textContent = "";
     try {
-      const response = await fetch("/api/access", {
+      const apiBase = (document.documentElement.dataset.apiBase || "").replace(/\/+$/, "");
+      const response = await fetch(apiBase + "/api/access", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code: form.elements.code.value }),

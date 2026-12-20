@@ -1,7 +1,7 @@
 "use strict";
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `nuvia-illustration-shell-${SCOPE.pathname}-`;
-const CACHE = `${CACHE_PREFIX}v58`;
+const CACHE = `${CACHE_PREFIX}v60`;
 const SHELL = [
   "./assets/nuvia-icon-192.png",
   "./assets/nuvia-icon-512.png",
@@ -45,16 +45,18 @@ const SHELL = [
   "./assets/nuvia-white.svg",
   "./assets/nuvia-on-blue.svg",
   "./assets/notosanssc.woff2",
-  "./assets/reference-art.png",
   "./assets/nut-illustration.svg",
   "./assets/milk-illustration.svg",
   "./assets/drink-illustration.svg",
+  "./vendor/html5-qrcode/html5-qrcode.min.js",
+];
+const LAZY_SHELL = new Set([
+  "./lang/chi_sim.traineddata.gz",
   "./vendor/tesseract/tesseract.min.js",
   "./vendor/tesseract/worker.min.js",
   "./vendor/tesseract/tesseract-core-lstm.wasm",
   "./vendor/tesseract/tesseract-core-lstm.wasm.js",
-  "./vendor/html5-qrcode/html5-qrcode.min.js",
-];
+]);
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
@@ -99,7 +101,7 @@ self.addEventListener("fetch", (event) => {
   }
   const path = "./" + resource;
   const isPage = request.mode === "navigate" && (path === "./" || path === "./index.html");
-  const isShell = SHELL.includes(path) || path === "./lang/chi_sim.traineddata.gz";
+  const isShell = SHELL.includes(path) || LAZY_SHELL.has(path);
   const cacheKey = new URL(isPage ? "./index.html" : path, SCOPE).href;
   if (!isPage && !isShell) return;
   event.respondWith(
