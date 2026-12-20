@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 25 400 400">
+  <defs>
+    <mask id="core">
+      <rect y="25" width="400" height="400" fill="white"/>
+      <circle cx="160" cy="199" r="10" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#core)" fill="none" stroke="white" stroke-width="20" stroke-linecap="butt">
+    <path d="M117 250 C53 233 69 207 139 193 C219 178 324 200 324 226 Q324 241 282 252"/>
+    <path d="M182 127 C137 85 119 134 152 213 C182 280 231 351 261 335 C281 325 271 267 242 213"/>
+    <path d="M183 319 C138 362 121 317 149 242 C177 166 231 97 260 112 Q274 119 274 154"/>
+    <circle cx="160" cy="199" r="22" fill="white" stroke="none"/>
+  </g>
+</svg>

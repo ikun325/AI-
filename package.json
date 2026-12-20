@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "build:electric-logo": "esbuild integration/electric-logo/mount.jsx --bundle --minify --jsx=automatic --format=iife --target=es2020 --loader:.svg=dataurl --outfile=integration/electric-logo.bundle.js",
+    "start": "node preview-server.js"
+  },
+  "dependencies": {
+    "ogl": "1.0.11",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "nodemailer": "10.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  },
+  "name": "nuvia"
+}

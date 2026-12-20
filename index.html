@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#98b0fb" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/nuvia-icon-192.png" />
+    <link rel="icon" href="assets/nuvia-blue.svg" type="image/svg+xml" />
+    <title>Nuvia</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="integration/开场.css" />
+    <link rel="stylesheet" href="brand.css" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute; pointer-events: none"
+    >
+      <defs>
+        <filter
+          id="ink-illustration"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 0 -3 0 1"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <main class="app-shell" aria-label="Nuvia">
+      <section class="page home-page" id="home-page" aria-label="首页">
+        <header class="home-header">
+          <div>
+            <a class="wordmark" href="#home" aria-label="Nuvia 首页"
+              ><img
+                class="brand-logo"
+                src="assets/nuvia-blue.svg"
+                data-brand-logo
+                alt=""
+              />Nuvia</a
+            >
+            <p>你好，今天想了解什么？</p>
+          </div>
+          <button class="avatar" id="home-user-avatar" data-page="profile" aria-label="打开我的页面">
+            <img class="home-brand-avatar" src="assets/nuvia-blue.svg" alt="" />
+          </button>
+        </header>
+        <form class="search-box" id="search-form" role="search">
+          <span data-icon="search"></span
+          ><input
+            type="search"
+            id="search-input"
+            placeholder="搜索食品、品牌、条码或配料"
+            aria-label="搜索食品、品牌、条码或配料"
+          /><button
+            type="button"
+            id="clear-search"
+            aria-label="清空搜索"
+            hidden
+          >
+            <span data-icon="x"></span>
+          </button>
+        </form>
+        <div class="home-content">
+          <section class="scan-hero" aria-label="扫描配料表">
+            <div class="hero-orbit"></div>
+            <span class="hero-icon" data-icon="scan"></span>
+            <h1>看懂配料，<br />从这一口开始。</h1>
+            <p>拍下配料表，看看里面有什么</p>
+            <button class="primary-button" id="scan-button">
+              开始扫描<span data-icon="arrowUpRight"></span>
+            </button>
+            <div
+              class="hero-illustration"
+              role="img"
+              aria-label="黑白人物与手绘图标插画"
+            >
+              <span class="hero-figure" aria-hidden="true"><span class="hero-art hero-art--runner"><img src="assets/reference-art.png" alt="" fetchpriority="high" /></span><svg class="hero-runner-head" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M14 21c2.2 4.7 5.4 5.4 8.5 5.2" stroke="#171923" stroke-width="1.8" stroke-linecap="round"/><path d="M5 13.5C5 7.4 9.8 3 15 3c5.2 0 9.6 3.8 9.6 9.4 0 5.6-4.2 11.2-10 11.2C9 23.6 5 19.2 5 13.5Z" fill="#fff" stroke="#171923" stroke-width="1.6"/><path d="M7.1 9.8C8 5.1 12.6 3.1 17 3.7c3.1.4 5.3 2 6.5 4.1" stroke="#171923" stroke-width="1.7" stroke-linecap="round"/><path d="M17.6 13.5h.1" stroke="#171923" stroke-width="2.3" stroke-linecap="round"/><path d="M18 18c1.3 1 2.7 1 3.6-.1" stroke="#171923" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            </div>
+          </section>
+          <div class="home-shortcuts">
+            <button id="lookup-barcode">
+              <span data-icon="scan"></span>扫条形码</button
+            ><button id="manual-shortcut">
+              <span data-icon="keyboard"></span>手动输入
+            </button>
+          </div>
+          <div class="section-heading">
+            <h2>发现好物</h2>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="商品分类">
+            <button
+              class="category active"
+              role="tab"
+              aria-selected="true"
+              data-category="all"
+            >
+              <span data-icon="grid"></span>全部
+            </button>
+            <button
+              class="category"
+              role="tab"
+              aria-selected="false"
+              data-category="milk"
+            >
+              <span data-icon="milk"></span>乳制品
+            </button>
+            <button
+              class="category"
+              role="tab"
+              aria-selected="false"
+              data-category="snack"
+            >
+              <span data-icon="cookie"></span>零食
+            </button>
+            <button
+              class="category"
+              role="tab"
+              aria-selected="false"
+              data-category="drink"
+            >
+              <span data-icon="droplet"></span>饮品
+            </button>
+            <button class="category" role="tab" aria-selected="false" data-category="pantry">
+              <span data-icon="leaf"></span>粮油调味
+            </button>
+          </div>
+          <div
+            class="product-carousel"
+            id="product-carousel"
+            role="tabpanel"
+            aria-label="当前分类的商品，可左右滑动"
+          ></div>
+          <button id="barcode-more" class="text-button" hidden></button>
+          <div class="section-heading recent-heading">
+            <h2>最近查看</h2>
+            <button class="text-button" id="all-history">
+              全部<span data-icon="chevronRight"></span>
+            </button>
+          </div>
+          <div id="recent-list"></div>
+        </div>
+      </section>
+
+      <section
+        class="page ai-page"
+        id="ai-page"
+        aria-label="AI 视频对话"
+        hidden
+      >
+        <div class="camera-stage">
+          <div class="sample-scene" id="sample-scene" aria-hidden="true">
+            <svg class="scene-orbits" viewBox="0 0 344 200" fill="none">
+              <g stroke="white" stroke-width=".9">
+                <ellipse cx="172" cy="100" rx="151" ry="56" transform="rotate(-14 172 100)" opacity=".48"/>
+                <ellipse cx="172" cy="100" rx="143" ry="63" transform="rotate(17 172 100)" opacity=".46" stroke-dasharray="2 5"/>
+              </g>
+              <g fill="white" class="scene-dust">
+                <circle cx="30" cy="93" r="1.7"/><circle cx="92" cy="84" r="2.3"/>
+                <circle cx="250" cy="27" r="1.8"/><circle cx="274" cy="170" r="1.5"/>
+                <circle cx="66" cy="178" r="1.6"/><circle cx="305" cy="112" r="2"/>
+                <circle cx="96" cy="36" r="1.6"/><circle cx="277" cy="134" r="1.8"/>
+                <circle cx="84" cy="120" r="1.3"/><circle cx="319" cy="52" r="1.5"/>
+              </g>
+              <g transform="rotate(-14 172 100)" fill="white">
+                <g class="scene-comet">
+                  <circle r="8" opacity=".2"/><circle r="3.6"/>
+                </g>
+              </g>
+              <g class="scene-twinkle">
+                <path d="M58 31Q60 41 69 42Q60 44 58 53Q56 44 47 42Q56 40 58 31Z" fill="#fff4bc"/>
+                <path d="M286 78Q288 88 296 89Q288 90 286 100Q284 90 276 89Q284 88 286 78Z" stroke="white" stroke-width="1.7"/>
+                <path d="M86 141v14m-7-7h14m-12-5 10 10m0-10-10 10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <video id="camera-video" autoplay playsinline muted hidden></video>
+          <img id="frozen-frame" alt="已定格的相机画面" hidden />
+          <header class="ai-header">
+            <button class="glass-icon" data-page="home" aria-label="返回首页">
+              <span data-icon="arrowLeft"></span>
+            </button>
+            <button
+              type="button"
+              class="live-pill"
+              id="realtime-call-toggle"
+              aria-label="开启或挂断实时视频通话"
+            >
+              <span class="live-dot"></span
+              ><span class="live-pill-text">视频对话</span>
+            </button>
+            <button
+              class="glass-icon"
+              id="flip-camera"
+              aria-label="切换前后摄像头"
+            >
+              <span data-icon="flip"></span>
+            </button>
+          </header>
+          <div class="camera-status" id="camera-status">
+            <span></span>相机未开启
+          </div>
+          <div class="focus-bracket bracket-tl"></div>
+          <div class="focus-bracket bracket-tr"></div>
+          <div class="focus-bracket bracket-bl"></div>
+          <div class="focus-bracket bracket-br"></div>
+          <div class="ai-view-title">
+            <span class="ai-signal-orb" id="ai-signal-orb" role="img" aria-label="AI 待机状态动画"></span>
+            <h1>一起看看，这一口。</h1>
+            <p id="ai-view-hint">打开相机，把食品带到镜头前</p>
+          </div>
+          <div class="video-controls">
+            <button
+              class="video-control"
+              id="camera-toggle"
+              aria-label="开启相机"
+            >
+              <span data-icon="camera"></span><small>开启相机</small></button
+            ><button
+              class="mic-button"
+              id="mic-button"
+              aria-label="开始语音输入"
+            >
+              <span data-icon="mic"></span></button
+            ><button
+              class="video-control"
+              id="freeze-button"
+              aria-label="定格画面"
+            >
+              <span data-icon="aperture"></span><small>定格画面</small>
+            </button>
+          </div>
+          <div class="ai-bottom">
+            <div class="ai-answer" id="ai-answer" aria-live="polite">
+              <div class="answer-label">
+                <span data-icon="sparkles"></span><strong>Nuvia AI</strong><span class="answer-source" hidden></span>
+              </div>
+              <p id="answer-text">
+                把包装翻到配料表这一面，我们可以从这里开始。
+              </p>
+            </div>
+            <div class="question-chips">
+              <button data-question="这个配料表怎么看？">配料表怎么看？</button
+              ><button data-question="帮我比较这两款食品">帮我比较两款</button>
+            </div>
+
+            <button class="ai-composer" id="composer-button">
+              <span>问问镜头里的食品…</span
+              ><span data-icon="arrowUpRight"></span>
+            </button>
+            <div class="ai-secondary">
+              <button id="type-question">
+                <span data-icon="keyboard"></span>打字提问</button
+              ><span id="mic-state">点按麦克风说话</span
+              ><button id="upload-ai">
+                <span data-icon="image"></span>上传图片
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="page profile-page"
+        id="profile-page"
+        aria-label="我的"
+        hidden
+      >
+        <header class="profile-header">
+          <h1 class="wordmark"><img class="brand-logo" src="assets/nuvia-blue.svg" alt="" />Nuvia</h1>
+        </header>
+        <div class="profile-banner">
+          <div class="profile-guest-content">
+            <span class="profile-avatar"
+              ><img src="assets/nuvia-blue.svg" data-brand-logo alt="Nuvia 商标"
+            /></span>
+            <h2>每个人，<br />都有自己的关注。</h2>
+            <span class="profile-flower" aria-hidden="true"
+              ><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M32 7v50M7 32h50M14.3 14.3l35.4 35.4M49.7 14.3 14.3 49.7"/></svg
+            ></span>
+          </div>
+          <div class="profile-user-content" hidden>
+            <div class="profile-user-top">
+              <span class="profile-avatar profile-user-avatar" id="profile-user-avatar" aria-hidden="true"></span>
+              <span class="profile-user-status">已登录 Nuvia</span>
+              <button type="button" id="profile-edit-self">编辑资料</button>
+            </div>
+            <h2 id="profile-display-name"></h2>
+            <div class="profile-user-summary"><span id="profile-interest-count"></span><span id="profile-family-count"></span></div>
+          </div>
+          <button type="button" class="profile-family-preview" id="profile-family-open" hidden>
+            <span class="profile-family-preview-label">我的家庭</span>
+            <span class="profile-family-avatar-list" id="profile-family-avatar-list" aria-hidden="true"></span>
+            <span class="profile-family-preview-arrow" data-icon="chevronRight"></span>
+          </button>
+        </div>
+        <div class="profile-shortcuts" aria-label="个人快捷入口">
+          <button id="open-favorites"><span class="profile-shortcut-icon" data-icon="bookmark"></span><strong>我的收藏</strong><small id="favorite-count">0</small></button>
+          <button id="health-concerns"><span class="profile-shortcut-icon" data-icon="heart"></span><strong>健康关注</strong><small id="health-count">0</small></button>
+          <button id="my-uploads"><span class="profile-shortcut-icon" data-icon="image"></span><strong>我的上传</strong><small id="upload-count">0</small></button>
+          <button id="open-history"><span class="profile-shortcut-icon" data-icon="history"></span><strong>浏览历史</strong><small id="history-count">0</small></button>
+        </div>
+        <h2 class="profile-menu-title">更多功能</h2>
+        <div class="profile-menu">
+          <button id="family-settings">
+            <span data-icon="user"></span>家庭成员<span data-icon="chevronRight"></span>
+          </button>
+          <button id="compare-products">
+            <span data-icon="grid"></span>食品对比<span
+              data-icon="chevronRight"
+            ></span>
+          </button>
+          <button id="basket-settings">
+            <span data-icon="grid"></span>我的购物篮<span data-icon="chevronRight"></span>
+          </button>
+          <button id="ingredient-library">
+            <span data-icon="leaf"></span>认识配料<span
+              data-icon="chevronRight"
+            ></span>
+          </button>
+          <button id="usage-guide">
+            <span data-icon="info"></span>使用帮助<span data-icon="chevronRight"></span>
+          </button>
+          <button id="data-settings">
+            <span data-icon="history"></span>资料与隐私<span data-icon="chevronRight"></span>
+          </button>
+          <button id="nv-replay">
+            <span data-icon="sparkles"></span>查看使用引导<span
+              data-icon="chevronRight"
+            ></span>
+          </button>
+          <button id="nv-access">
+            <span data-icon="user"></span><span class="access-label">登录 / 注册</span><span data-icon="chevronRight"></span>
+          </button>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-item active" data-page="home" aria-current="page">
+          <span data-icon="home"></span><span>首页</span><i></i></button
+        ><button class="nav-item" data-page="ai">
+          <span data-icon="sparkles"></span><span>AI</span><i></i></button
+        ><button class="nav-item" data-page="profile">
+          <span data-icon="user"></span><span>我的</span><i></i>
+        </button>
+      </nav>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <dialog id="detail-dialog" class="detail-dialog">
+        <div id="detail-content"></div>
+      </dialog>
+      <dialog id="sheet-dialog" class="sheet-dialog">
+        <div class="sheet-grip"></div>
+        <div id="sheet-content"></div>
+      </dialog>
+      <dialog id="health-dialog" class="health-dialog" aria-labelledby="health-title">
+        <div class="health-dialog-scroll">
+          <header class="health-topbar"><button type="button" id="health-back" aria-label="返回我的页面"><span data-icon="arrowLeft"></span></button><span>Nuvia · 个人档案</span></header>
+          <div class="health-intro">
+            <div class="health-intro-symbol" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><path d="M48 79C31 68 16 55 16 39c0-10 7-17 17-17 7 0 12 4 15 9 3-5 8-9 15-9 10 0 17 7 17 17 0 16-15 29-32 40Z" fill="#F38DB0"/><path d="M48 39v22M37 50h22" stroke="white" stroke-width="8" stroke-linecap="round"/></svg></div>
+            <p class="health-eyebrow" id="health-persona-label">个人健康关注</p>
+            <h2 id="health-title">选择关注的健康类型</h2>
+            <p class="health-lead">最多选择 3 项，保存后会出现在你的个人档案中。</p>
+          </div>
+          <section class="health-choice-section" aria-labelledby="health-general-title"><h3 id="health-general-title">健康相关</h3><div class="health-choice-grid" id="health-general"></div></section>
+          <section class="health-choice-section" aria-labelledby="health-population-title"><h3 id="health-population-title">人群相关</h3><div class="health-choice-grid" id="health-population"></div></section>
+          <p class="health-coverage-note">乳糖不耐受和孕期会用于食品提醒；其他选择会记入档案，暂时不会生成风险提醒。</p>
+          <section class="health-preferences-section" aria-labelledby="health-preferences-title"><div class="section-heading"><h3 id="health-preferences-title">配料与饮食关注</h3><span class="subtle-note">按现有规则提示</span></div><p class="preference-intro">这些关注会直接用于现有的配料分析，可另外多选。</p><div class="preference-grid" id="preferences"></div></section>
+        </div>
+        <footer class="health-save-bar"><p id="health-selection-status" role="status" aria-live="polite"></p><button type="button" id="health-save">保存关注 <span id="health-selection-count">0/3</span></button></footer>
+      </dialog>
+      <input type="file" id="photo-upload" accept="image/*" hidden />
+    </main>
+    <!-- Nuvia 共用图形，放在对话框外，让主界面和引导共用同一只小梨。 -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <g id="nv-halo">
+          <circle cx="150" cy="145" r="115" fill="#153f33" opacity=".2" />
+          <circle cx="150" cy="145" r="109" fill="#fffcf1" />
+          <ellipse cx="150" cy="226" rx="68" ry="9" fill="#e4e5cc" />
+        </g>
+        <path
+          id="nv-spark"
+          d="M0 -13Q1 -2 10 0Q1 2 0 13Q-2 2 -10 0Q-2 -2 0 -13"
+          fill="#fff5b4"
+        />
+        <g id="nv-pear">
+          <g
+            fill="none"
+            stroke="#253d32"
+            stroke-width="5"
+            stroke-linecap="round"
+          >
+            <path d="M134 191l-6 30m37-28 7 27" />
+          </g>
+          <g fill="#235b44">
+            <path
+              d="M133 215q3 9-1 11h-27q-4-13 19-13zM166 215q-2 11 2 11h28q0-12-20-13z"
+            />
+          </g>
+          <path
+            d="M105 225h27m36 0h28"
+            stroke="#203c32"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M147 76q-1-24 14-43"
+            fill="none"
+            stroke="#714027"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path d="M150 58Q110 66 100 23q42-7 50 35" fill="#288758" />
+          <path
+            d="M149 58q-16-18-37-28"
+            stroke="#80c76c"
+            stroke-width="2.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path
+            d="M150 61c40 0 35 37 56 68 26 39 6 78-53 78s-83-35-59-75c22-37 16-71 56-71"
+            fill="#ffcc46"
+          />
+          <path
+            d="M145 62c-37 5-28 36-51 70-14 23-13 46 10 62 36 9 94-6 96-74-14-32-17-63-55-58"
+            fill="#ffe575"
+          />
+          <path
+            d="M123 94q5-16 16-18"
+            stroke="#fff3b1"
+            stroke-width="7"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <g fill="#f69755">
+            <ellipse cx="115" cy="151" rx="11" ry="6" />
+            <ellipse cx="184" cy="151" rx="11" ry="6" />
+          </g>
+          <g fill="#213c32">
+            <ellipse cx="126" cy="134" rx="5" ry="8" />
+            <ellipse cx="173" cy="134" rx="5" ry="8" />
+          </g>
+          <path
+            d="M139 149q10 16 21 0"
+            fill="none"
+            stroke="#213c32"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+          <g fill="#df9023">
+            <circle cx="181" cy="182" r="2.5" />
+            <circle cx="190" cy="174" r="2" />
+            <circle cx="189" cy="184" r="1.8" />
+          </g>
+        </g>
+        <g id="nv-jar">
+          <rect
+            x="-38"
+            y="-46"
+            width="76"
+            height="102"
+            rx="18"
+            fill="currentColor"
+          />
+          <rect x="-40" y="-54" width="80" height="18" rx="6" fill="#1d4938" />
+          <path
+            d="M-32-49h64"
+            stroke="#4c7966"
+            stroke-width="3"
+            stroke-dasharray="3 4"
+          />
+          <rect x="-38" y="-22" width="76" height="56" fill="#fff2d4" />
+          <path
+            d="M-29 -30v66q0 8 9 11"
+            stroke="white"
+            stroke-opacity=".35"
+            stroke-width="5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <circle cy="6" r="20" fill="currentColor" />
+          <path d="M-10 14Q-12-5 10-5 11 13-10 14" fill="#fff7dc" />
+          <path d="M-10 14 2 3" stroke="currentColor" stroke-width="2" />
+        </g>
+        <radialGradient id="nv-floor">
+          <stop stop-color="#bdffdb" stop-opacity=".62" />
+          <stop offset="1" stop-color="#adf2cb" stop-opacity="0" />
+        </radialGradient>
+        <g id="nv-photographer">
+          <ellipse cx="150" cy="225" rx="95" ry="15" fill="url(#nv-floor)" />
+          <use href="#nv-pear" />
+          <g class="pear-camera">
+            <path
+              d="M93 153q-20 19 17 30m96-30q20 19-17 30"
+              fill="none"
+              stroke="#122f26"
+              stroke-linecap="round"
+              stroke-width="6"
+            />
+            <g transform="translate(15 15) scale(.90)">
+              <rect
+                x="115"
+                y="162"
+                width="15"
+                height="8"
+                rx="3"
+                fill="#fbfbdf"
+              />
+              <path d="M131 171l7-11h25l6 11" fill="#26614f" />
+              <rect
+                x="103"
+                y="167"
+                width="94"
+                height="49"
+                rx="10"
+                fill="#164337"
+              />
+              <rect
+                x="103"
+                y="167"
+                width="94"
+                height="44"
+                rx="9"
+                fill="#55be94"
+              />
+              <path d="M103 180v-4q0-9 10-9h74q10 0 10 9v4" fill="#def9dc" />
+              <circle cx="150" cy="190" r="20" fill="#f9ffe9" />
+              <circle cx="150" cy="190" r="15" fill="#173e35" />
+              <circle cx="150" cy="190" r="10" fill="#285c50" />
+              <circle cx="146" cy="186" r="4" fill="#d6f7ed" />
+              <circle cx="156" cy="195" r="2" fill="#8bedbe" />
+              <rect
+                x="174"
+                y="171"
+                width="13"
+                height="6"
+                rx="2"
+                fill="#347560"
+              />
+              <path
+                d="M108 184v10m84-10v10"
+                fill="none"
+                stroke="#163d30"
+                stroke-linecap="round"
+                stroke-width="14"
+              />
+              <use
+                href="#nv-spark"
+                transform="translate(182 173) scale(1.65)"
+                class="pear-bulb"
+              />
+            </g>
+          </g>
+          <use href="#nv-spark" x="72" y="106" class="pear-glint" />
+          <use href="#nv-spark" x="223" y="78" class="pear-glint" />
+          <circle cx="239" cy="100" r="3.5" fill="#a0efc2" />
+          <circle cx="54" cy="133" r="3" fill="#a0efc2" />
+        </g>
+      </defs>
+    </svg>
+    <template id="pear-history">
+      <svg viewBox="0 0 330 250" class="pear-scene" aria-hidden="true">
+        <ellipse cx="137" cy="226" rx="66" ry="8" fill="#e4f1e6" />
+        <use href="#nv-pear" x="-13" />
+        <g class="pear-arm">
+          <path d="M81 155Q54 163 64 184" />
+          <circle cx="64" cy="184" r="7" fill="currentColor" />
+        </g>
+        <g class="pear-inspect">
+          <path d="M192 151Q207 173 228 153" class="pear-arm" />
+          <path
+            d="M222 166L244 133"
+            stroke="#1d5745"
+            stroke-width="13"
+            stroke-linecap="round"
+          />
+          <path
+            d="M226 160L242 136"
+            stroke="#54987b"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <circle cx="228" cy="155" r="9" fill="#213c32" />
+          <circle
+            cx="257"
+            cy="108"
+            r="39"
+            fill="#ecfbf6"
+            stroke="#225842"
+            stroke-width="8"
+          />
+          <path
+            d="M231 100q3-15 19-19"
+            fill="none"
+            stroke="#fff"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M237 95v26m7-26v26m12-26v26m12-26v26m8-26v26"
+            stroke="#1d473a"
+            stroke-width="4"
+          />
+          <path
+            d="M250 95v26m12-26v26m10-26v26"
+            stroke="#1d473a"
+            stroke-width="2"
+          />
+          <path
+            class="pear-scan"
+            d="M230 108h54"
+            stroke="#28c58a"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </g>
+        <g
+          class="pear-flash"
+          stroke="#54af85"
+          stroke-width="5"
+          stroke-linecap="round"
+        >
+          <path d="M234 52l-5-12m26 8 3-15m17 22 10-11" />
+        </g>
+        <path
+          class="pear-glint"
+          d="M49 81Q50 96 61 97 50 99 49 113 47 99 36 97 47 95 49 81"
+          fill="#f5c54b"
+        />
+      </svg>
+    </template>
+    <template id="pear-recs">
+      <svg viewBox="0 0 330 250" class="pear-scene" aria-hidden="true">
+        <ellipse cx="165" cy="226" rx="66" ry="8" fill="#e4f1e6" />
+        <use href="#nv-pear" x="15" />
+        <g class="pear-weigh-left">
+          <path class="pear-arm" d="M109 151Q78 189 49 146" />
+          <g transform="translate(47 111) rotate(-9) scale(.65)">
+            <use href="#nv-jar" color="#ed9258" />
+          </g>
+          <ellipse cx="50" cy="147" rx="11" ry="7.5" fill="#213c32" />
+        </g>
+        <g class="pear-weigh-right">
+          <path class="pear-arm" d="M221 151Q252 189 281 146" />
+          <g transform="translate(283 111) rotate(9) scale(.65)">
+            <use href="#nv-jar" color="#6cc393" />
+          </g>
+          <ellipse cx="280" cy="147" rx="11" ry="7.5" fill="#213c32" />
+        </g>
+        <g class="pear-glint" fill="#f2bd43">
+          <path d="M273 24q1 15 14 17-13 1-14 17-2-16-14-17 12-2 14-17" />
+          <path d="M296 17q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10" />
+        </g>
+      </svg>
+    </template>
+    <template id="pear-stars">
+      <svg viewBox="0 0 330 250" class="pear-scene" aria-hidden="true">
+        <ellipse cx="165" cy="226" rx="66" ry="8" fill="#e4f1e6" />
+        <use href="#nv-pear" x="15" />
+        <g class="pear-hug">
+          <path class="pear-arm" d="M109 154q-11 36 32 33m80-33q11 36-32 33" />
+          <path
+            d="M165 165l10 17 19 3-14 14 3 18-18-8-18 8 3-18-14-14 19-3Z"
+            fill="#ffea78"
+            stroke="#e79822"
+            stroke-width="6"
+            stroke-linejoin="round"
+          />
+          <g fill="#213c32">
+            <circle cx="140" cy="187" r="8" />
+            <circle cx="190" cy="187" r="8" />
+          </g>
+        </g>
+        <path
+          class="pear-glint"
+          d="M244 78q2 15 14 17-12 2-14 17-2-15-14-17 12-2 14-17M76 103q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12"
+          fill="#f5be47"
+        />
+      </svg>
+    </template>
+    <template id="pear-uploads">
+      <svg viewBox="0 0 330 250" class="pear-scene" aria-hidden="true">
+        <ellipse cx="151" cy="226" rx="66" ry="8" fill="#e4f1e6" />
+        <use href="#nv-pear" />
+        <path class="pear-arm" d="M94 151Q66 180 116 185" />
+        <g transform="rotate(-5 152 188)">
+          <rect
+            x="109"
+            y="163"
+            width="90"
+            height="53"
+            rx="7"
+            fill="#fffef9"
+            stroke="#459e79"
+            stroke-width="5"
+          />
+          <path
+            d="M125 179h46m-46 11h31m-31 11h40"
+            stroke="#99cbb3"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </g>
+        <circle cx="111" cy="185" r="8" fill="#213c32" />
+        <g class="pear-write">
+          <path class="pear-arm" d="M206 151Q225 171 202 178" />
+          <path d="M176 200l7-20 50-50 13 13-50 50Z" fill="#ff9555" />
+          <path d="M176 200l7-20 13 13Z" fill="#f5cd90" />
+          <path d="M176 200l3-9 6 6Z" fill="#213c32" />
+          <circle cx="205" cy="178" r="9" fill="#213c32" />
+        </g>
+      </svg>
+    </template>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="ui-house" viewBox="0 0 24 24">
+          <path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z" />
+        </symbol>
+        <symbol id="ui-scan-barcode" viewBox="0 0 24 24">
+          <path
+            d="M7 3H3v4m14-4h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m4-8v8m3-8v8"
+          />
+        </symbol>
+        <symbol id="ui-arrow-right-left" viewBox="0 0 24 24">
+          <path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5" />
+        </symbol>
+        <symbol id="ui-user-round" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="ui-chevron-left" viewBox="0 0 24 24">
+          <path d="m15 4-8 8 8 8" />
+        </symbol>
+      </defs>
+    </svg>
+    <dialog id="welcome" aria-label="Nuvia 使用引导" data-step="0">
+      <div class="nv-wash" aria-hidden="true"></div>
+      <section id="nv-intro" class="nv-layout">
+        <header>
+          <span class="nv-brand"
+            ><img
+              src="assets/nuvia-blue.svg"
+              data-brand-logo
+              alt=""
+            />Nuvia</span
+          ><button id="nv-replay-close" hidden>关闭</button>
+        </header>
+        <div class="nv-center" aria-live="polite">
+          <article>
+            <svg class="nv-art" viewBox="0 0 300 280" aria-hidden="true">
+              <use href="#nv-halo" />
+              <g class="nv-bob">
+                <use href="#nv-pear" />
+                <path
+                  d="M94 152q-22 7-16 28"
+                  fill="none"
+                  stroke="#213c32"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="79" cy="180" r="7.5" fill="#213c32" />
+                <g
+                  class="nv-wave"
+                  stroke="#213c32"
+                  stroke-width="5"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M206 150q30-3 28-33" />
+                  <path d="M235 125l-7-9m6 6v-12m1 15 8-10" stroke-width="6" />
+                </g>
+              </g>
+              <use href="#nv-spark" x="53" y="57" />
+              <use href="#nv-spark" x="259" y="203" />
+              <path
+                d="M227 87l-1-10m13 14 6-11m4 21 11-4"
+                stroke="#ea9d45"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h1>欢迎来到 Nuvia</h1>
+            <p class="nv-tag" lang="en">Know Every Bite.</p>
+          </article>
+          <article hidden>
+            <svg class="nv-art" viewBox="0 0 300 280" aria-hidden="true">
+              <use href="#nv-halo" />
+              <g transform="rotate(-12 100 185)">
+                <path d="M51 92h75l-4 121H53Z" fill="#ed7441" />
+                <path d="M47 87h83v12H47zm0 118h81v11H47z" fill="#bd4928" />
+                <path
+                  d="M54 135q30-14 72-6l-2 36q-32 11-72 5Z"
+                  fill="#ffcf55"
+                />
+                <g stroke="#fff7dc" stroke-width="5" stroke-linecap="round">
+                  <path d="M64 116h37m-31 71h27" />
+                </g>
+              </g>
+              <g transform="rotate(12 204 170)">
+                <path
+                  d="M184 58h37v34q22 14 22 34v72q0 13-13 13h-55q-13 0-13-13v-72q0-20 22-34Z"
+                  fill="#74b491"
+                />
+                <rect
+                  x="180"
+                  y="50"
+                  rx="4"
+                  width="45"
+                  height="17"
+                  fill="#214f3d"
+                />
+                <path d="M162 121h81v54h-81z" fill="#f8d565" />
+                <path
+                  d="M226 113q-4-12-17-18V78"
+                  stroke="#c5e6c8"
+                  stroke-width="5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+              <g transform="translate(148 164)">
+                <use href="#nv-jar" color="#e8a14b" />
+              </g>
+              <g class="nv-loupe">
+                <path
+                  d="M181 175l38 40"
+                  stroke="#204435"
+                  stroke-width="15"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="151"
+                  cy="145"
+                  r="46"
+                  fill="#f4fff8"
+                  stroke="#204435"
+                  stroke-width="8"
+                />
+                <path
+                  d="M125 127v36m9-36v36m6-36v36m11-36v36m12-36v36m11-36v36"
+                  stroke="#214437"
+                  stroke-width="4"
+                />
+                <path
+                  d="M130 127v36m26-36v36m12-36v36m11-36v36"
+                  stroke="#214437"
+                  stroke-width="1.6"
+                />
+                <path
+                  class="nv-line"
+                  d="M115 145h72"
+                  stroke="#37ba77"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </g>
+              <use href="#nv-spark" x="61" y="55" />
+              <use href="#nv-spark" x="259" y="191" />
+            </svg>
+            <h1>扫一扫，读懂配料</h1>
+            <p>扫描条形码，或拍下配料表，<br />查看营养成分和你关注的配料。</p>
+          </article>
+          <article hidden>
+            <svg class="nv-art" viewBox="0 0 300 280" aria-hidden="true">
+              <use href="#nv-halo" />
+              <g transform="translate(95 164) rotate(-8)">
+                <use href="#nv-jar" color="#ed8753" />
+              </g>
+              <g class="nv-bob">
+                <g transform="translate(201 163) rotate(8)">
+                  <use href="#nv-jar" color="#60ac71" />
+                </g>
+              </g>
+              <circle cx="91" cy="74" r="17" fill="#ec7659" />
+              <circle cx="209" cy="74" r="20" fill="#33965e" />
+              <path
+                d="M85 68l12 12m-12 0 12-12m116 6 6 6 11-13"
+                stroke="white"
+                fill="none"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M122 80q25-20 54-2m-3-13 5 14-15 2"
+                stroke="#265540"
+                fill="none"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <use href="#nv-spark" x="51" y="64" />
+              <use href="#nv-spark" x="259" y="203" />
+            </svg>
+            <h1>找到更合适的选择</h1>
+            <p>对比同类食品的配料和营养，<br />按自己的饮食偏好来选。</p>
+          </article>
+        </div>
+        <footer>
+          <button id="nv-next" class="nv-glass">
+            <span>下一步</span
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+          <div class="nv-steps" aria-label="引导进度">
+            <button aria-label="欢迎" aria-current="step">
+              <svg class="sage-icon"><use href="#ui-house" /></svg>
+            </button>
+            <button aria-label="配料分析">
+              <svg class="sage-icon"><use href="#ui-scan-barcode" /></svg>
+            </button>
+            <button aria-label="同类推荐">
+              <svg class="sage-icon"><use href="#ui-arrow-right-left" /></svg>
+            </button>
+          </div>
+        </footer>
+      </section>
+      <section hidden id="nv-login" class="nv-layout">
+        <header>
+          <button
+            id="nv-back"
+            class="nv-mark"
+            aria-label="返回引导"
+            title="返回引导"
+          >
+            <span class="nv-wordmark"
+              ><img
+                src="assets/nuvia-blue.svg"
+                data-brand-logo
+                width="24"
+                height="24"
+                alt=""
+              />Nuvia</span
+            >
+          </button>
+          <h2 id="nv-login-title" tabindex="-1" autofocus>登录或注册</h2>
+        </header>
+        <div class="nv-center">
+          <svg class="nv-art" viewBox="0 0 300 280" aria-hidden="true">
+            <defs>
+              <linearGradient id="nv-pearl" x1=".3" x2=".65" y1="0" y2="1">
+                <stop stop-color="#fff" />
+                <stop offset="1" stop-color="#f5fff6" stop-opacity=".74" />
+              </linearGradient>
+              <radialGradient id="nv-ground">
+                <stop stop-color="#497446" stop-opacity=".26" />
+                <stop offset="1" stop-color="#8eae7a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle
+              cx="150"
+              cy="144"
+              r="112"
+              fill="#ffffff32"
+              stroke="#ffffffbd"
+              stroke-width="1.6"
+            />
+            <circle
+              cx="150"
+              cy="144"
+              r="103"
+              fill="url(#nv-pearl)"
+              stroke="#fff"
+              stroke-width="3"
+            />
+            <ellipse cx="150" cy="226" rx="67" ry="10" fill="url(#nv-ground)" />
+            <g class="nv-glints">
+              <path
+                fill="#f1b53e"
+                d="M54 62q1 14 13 16-12 2-13 16-2-14-14-16 12-2 14-16"
+              />
+              <path
+                fill="#62b08c"
+                d="M239 151q2 19 16 21-14 2-16 21-2-19-16-21 14-2 16-21"
+              />
+              <path
+                fill="#ffcf61"
+                d="M259 139q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10"
+              />
+            </g>
+
+            <use href="#nv-pear" />
+            <!-- 两只手和信封共用同一个动画坐标系，手臂在后，手掌在前。 -->
+            <g class="nv-letter">
+              <path
+                d="M94 151Q75 183 107 188M206 151Q225 183 193 188"
+                stroke="#213c32"
+                stroke-width="5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <rect
+                x="104"
+                y="163"
+                width="92"
+                height="50"
+                rx="8"
+                fill="#388963"
+              />
+              <path
+                d="M107 211l36-28h14l36 28q-2 2-6 2h-74q-4 0-6-2"
+                fill="#469e72"
+              />
+              <path
+                d="M106 166q2-3 7-3h74q5 0 7 3l-39 25q-5 3-10 0Z"
+                fill="#69bf90"
+              />
+              <path
+                d="M107 166l38 25q5 3 10 0l38-25"
+                fill="none"
+                stroke="#fffbe7"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <circle cx="150" cy="190" r="8" fill="#ffe375" />
+              <g fill="#213c32">
+                <ellipse cx="107" cy="188" rx="8.5" ry="7" />
+                <ellipse cx="193" cy="188" rx="8.5" ry="7" />
+              </g>
+            </g>
+          </svg>
+          <h1 class="nv-wordmark">
+            <img
+              src="assets/nuvia-blue.svg"
+              data-brand-logo
+              width="30"
+              height="30"
+              alt=""
+            />Nuvia
+          </h1>
+          <p class="nv-tag" lang="en">Know Every Bite.</p>
+        </div>
+        <footer>
+          <button id="nv-email" class="nv-glass">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <path d="m3 7 9 6 9-6" /></svg
+            >使用邮箱继续
+          </button>
+          <button class="nv-guest">
+            <svg class="sage-icon" aria-hidden="true">
+              <use href="#ui-user-round" /></svg
+            >以游客身份继续
+          </button>
+        </footer>
+      </section>
+      <section id="nv-account" class="nv-layout" hidden>
+        <header>
+          <button id="nv-return" aria-label="返回登录选项">
+            <svg class="sage-icon" aria-hidden="true">
+              <use href="#ui-chevron-left" />
+            </svg>
+          </button>
+        </header>
+        <form novalidate id="nv-form" aria-labelledby="nv-form-title">
+          <div class="nv-signature">
+            <img
+              src="assets/nuvia-blue.svg"
+              data-brand-logo
+              width="38"
+              height="38"
+              alt=""
+            />Nuvia
+          </div>
+          <div class="nv-tag" lang="en">Know Every Bite.</div>
+          <h1 id="nv-form-title" tabindex="-1">创建账户</h1>
+          <p id="nv-recover-note" hidden>
+            用注册邮箱收验证码设置新密码，换个浏览器也能找回。
+          </p>
+          <label for="nv-address">邮箱</label>
+          <div class="nv-field">
+            <svg class="sage-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+              <path d="m3.5 7 7 5a2.5 2.5 0 0 0 3 0l7-5" />
+            </svg>
+            <input
+              id="nv-address"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="请输入邮箱地址"
+              maxlength="254"
+            />
+          </div>
+          <div id="nv-mail-area" hidden>
+            <label for="nv-otp">邮箱验证码</label>
+            <div class="nv-field">
+              <input
+                id="nv-otp"
+                autocomplete="one-time-code"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="6 位验证码"
+                disabled
+              />
+              <button type="button" id="nv-send">获取验证码</button>
+            </div>
+            <div id="nv-mail-status" role="status"></div>
+          </div>
+          <div class="nv-pass-row">
+            <label for="nv-secret" id="nv-pass-label">密码</label
+            ><button type="button" id="nv-forgot" hidden>忘记密码？</button>
+          </div>
+          <div class="nv-field">
+            <svg class="sage-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="4.5" y="10" width="15" height="11" rx="3" />
+              <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2" />
+            </svg>
+            <input
+              id="nv-secret"
+              name="password"
+              type="password"
+              minlength="8"
+              maxlength="128"
+              required
+              autocomplete="new-password"
+              placeholder="至少 8 位字符"
+            />
+            <button
+              id="nv-reveal"
+              type="button"
+              aria-label="显示密码"
+              aria-controls="nv-secret"
+            >
+              <svg class="sage-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path class="nv-slash" d="M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+          <div id="nv-pear-tip" hidden>
+            <svg class="nv-tip-art" viewBox="45 5 220 235" aria-hidden="true">
+              <ellipse cx="150" cy="226" rx="67" ry="8" fill="#cde8ce" />
+              <use href="#nv-pear" />
+              <g
+                stroke="#213c32"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"
+              >
+                <path d="M93 152Q69 159 79 183" />
+                <circle cx="79" cy="183" r="6" fill="#213c32" />
+                <g class="nv-tip-hand">
+                  <path d="M204 151Q229 160 233 121" />
+                  <circle cx="233" cy="121" r="7" fill="#213c32" />
+                  <path
+                    d="M222 99l-6-12m20 10 4-13m7 23 11-8"
+                    stroke="#23885e"
+                  />
+                </g>
+              </g>
+            </svg>
+            <p role="alert" aria-atomic="true" id="nv-error"></p>
+          </div>
+          <button id="nv-submit" class="nv-glass" type="submit">
+            注册并进入
+          </button>
+          <div class="nv-switch-line">
+            <span id="nv-question">已有账户？</span
+            ><button type="button" id="nv-mode">登录</button>
+          </div>
+        </form>
+      </section>
+    </dialog>
+
+    <script src="integration/config.js"></script>
+    <script src="integration/sourced-catalog.js"></script>
+    <script src="integration/食安查-规则引擎.js"></script>
+    <script src="integration/食安查-本地OCR.js"></script>
+    <script src="vendor/tesseract/tesseract.min.js"></script>
+    <script src="vendor/html5-qrcode/html5-qrcode.min.js"></script>
+    <script src="integration/食安查-条码.js"></script>
+    <script src="integration/食安查-Agent.js"></script>
+    <script src="integration/食安查-缺口判定.js"></script>
+    <script src="integration/食安查-图像分析.js"></script>
+    <script src="integration/食安查-工具.js"></script>
+    <script src="integration/食安查-会话.js"></script>
+    <script src="integration/食安查-编排.js"></script>
+    <script src="integration/食安查-标准引用.js"></script>
+    <script src="integration/食安查-营养表.js"></script>
+    <script src="integration/electric-logo.bundle.js"></script>
+    <script src="integration/home-doodles.js"></script>
+    <script src="integration/foods-off.js"></script>
+    <script src="integration/food-catalog.js"></script>
+    <script src="app.js"></script>
+    <script src="integration/runtime.js"></script>
+    <script src="integration/realtime.js"></script>
+    <script src="integration/ui.js"></script>
+    <script src="integration/features.js"></script>
+    <script src="integration/health-profile.js"></script>
+    <script src="integration/detail-experience.js"></script>
+    <script src="integration/开场.js"></script>
+    <script defer src="integration/cn-barcodes.js"></script>
+  </body>
+</html>

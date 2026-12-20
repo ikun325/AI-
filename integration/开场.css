@@ -1,0 +1,181 @@
+/* 首次使用引导 */
+#welcome{
+  --scene:#529f75;--tone:#276246;--art:clamp(176px,min(70vw,35dvh),340px);
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  border:0;padding:0;margin:0;background:var(--scene);color:white;overflow:auto;overscroll-behavior:contain;
+  z-index:999;isolation:isolate;text-align:center;-webkit-tap-highlight-color:transparent
+}
+#welcome::backdrop{background:var(--scene)}
+#welcome [hidden],#welcome:not([open]){display:none!important}
+#welcome button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.25}
+#welcome button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#welcome button:active{transform:scale(.969)}
+#welcome header{display:flex;align-items:center;justify-content:space-between;position:relative;width:100%}
+#welcome .nv-layout{
+  position:relative;max-width:620px;margin:auto;min-height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:max(17px,env(safe-area-inset-top)) clamp(18px,5vw,32px) max(18px,env(safe-area-inset-bottom))
+}
+#welcome .nv-brand{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.8px;font-weight:750}
+#welcome .nv-brand img{width:31px;height:31px;border-radius:10px;padding:5px;background:#ffffffed}
+#welcome #nv-replay-close{font-size:14px;padding:0 8px;font-weight:550;color:#fff}
+#nv-intro{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#welcome .nv-center{flex:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;padding:18px 0 5dvh}
+#welcome article{width:100%}
+#welcome .nv-art{display:block;width:var(--art);height:auto;margin:0 auto clamp(15px,2.5dvh,28px);overflow:visible}
+#welcome h1{font-size:clamp(26px,6.9vw,35px);margin:0}
+#welcome p{font-size:clamp(15px,3.8vw,17px);font-weight:500;line-height:1.65;margin:14px 0 0}
+#welcome footer,#nv-form{width:min(100%,370px)}
+#welcome .nv-glass{position:relative;border-radius:40px;width:100%;min-height:54px;font-size:17px;font-weight:650;gap:9px;
+  color:white;background:linear-gradient(162deg,#ffffff18,transparent),var(--tone);border:1px solid #ffffff4d;
+  box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -2px 4px #0001,0 6px 16px #18342717;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .2s}
+#welcome .nv-steps{display:flex;justify-content:center;align-items:center;margin:13px auto 0;gap:0}
+#welcome .nv-steps button{position:relative;width:44px;border-radius:50%}
+#welcome .nv-steps button::before{content:'';position:absolute;width:8px;height:8px;box-sizing:border-box;border-radius:50%;border:1.5px solid #fffe;transition:transform .3s,background .3s}
+#welcome .nv-steps button[aria-current]::before{background:#ffffffd9;border:none;transform:scale(4)}
+#welcome .nv-steps svg{position:relative;width:18px;height:18px;opacity:0;color:var(--tone);transition:opacity .28s}
+#welcome .nv-steps [aria-current] svg{opacity:1}
+#welcome[data-step="3"],#welcome[data-step="4"]{color:#15241e;--tone:#208354}
+#welcome :is(#nv-login,#nv-account) header{justify-content:center;min-height:46px}
+#welcome :is(#nv-login,#nv-account) header button{position:absolute;left:0;top:1px;background:#fff;border-radius:50%;width:44px;box-shadow:0 2px 9px #192e2610}
+#welcome h2{font-size:18px;font-weight:700}
+#nv-login .nv-wordmark{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+#nv-login .nv-wordmark img{display:block;flex:none;width:.82em;height:.82em}
+/* 登录页以柔和的绿色光晕衬托小梨，前景与背景随引导转场一起出现。 */
+#welcome[data-step="3"] .nv-wash{
+  background-image:radial-gradient(ellipse 56% 48% at 24% 12%,#e4f6dfad,transparent),
+    radial-gradient(ellipse 78% 62% at 77% 18%,#c6eee4a6,transparent),
+    linear-gradient(#eef9f3,#fbfcf9 68%,#f2f8f3)!important
+}
+#welcome #nv-login{
+  --login-art:clamp(178px,min(69vw,33dvh),295px);
+  padding-inline:clamp(21px,6.1vw,38px);padding-bottom:max(21px,env(safe-area-inset-bottom))
+}
+#welcome #nv-login header h2{outline:none;font-size:17px;font-weight:650;color:#1d3b30;letter-spacing:.015em}
+#welcome #nv-login header button{
+  border:1px solid #fff;background:#ffffffb5;color:#173c31;box-shadow:0 3px 12px #2546350b,inset 0 1px 1px #fff
+}
+#welcome #nv-login header svg{width:23px;height:23px;stroke-width:2.4}
+/* 左上角不再放圆形返回箭头，换成 Nuvia 标志加字，点击仍回到引导。 */
+#welcome #nv-login header button.nv-mark{
+  background:transparent;border:0;box-shadow:none;border-radius:0;width:auto;height:34px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer
+}
+#welcome #nv-login header button.nv-mark .nv-wordmark{
+  justify-content:flex-start;gap:.2em;font-size:18px;font-weight:900;line-height:1;
+  color:#142822;letter-spacing:-.025em;white-space:nowrap
+}
+#welcome #nv-login header button.nv-mark .nv-wordmark img{
+  width:1.22em;height:1.22em;display:block;flex:none;border-radius:.24em
+}
+#welcome #nv-login header button.nv-mark:hover .nv-wordmark{opacity:.78}
+#welcome #nv-login .nv-center{padding:clamp(12px,3dvh,30px) 0 clamp(22px,5dvh,55px)}
+#welcome #nv-login .nv-art{
+  width:var(--login-art);margin-bottom:clamp(8px,1.55dvh,18px);
+  filter:drop-shadow(0 9px 14px #33694c12)
+}
+#welcome #nv-login .nv-tag{color:#467259;font-size:clamp(25px,6.9vw,30px);margin-top:6px}
+#welcome #nv-login .nv-wordmark{color:#122f25;gap:.26em}
+#welcome #nv-login .nv-wordmark img{width:.8em;height:.8em}
+#welcome #nv-login footer{display:grid;gap:12px;max-width:360px}
+#welcome #nv-login footer button{
+  gap:10px;min-height:54px;margin:0;width:100%;font-size:16px;line-height:1.3;border-radius:999px;
+  transition:transform .18s,box-shadow .2s
+}
+#welcome #nv-login footer button svg{width:21px;height:21px;stroke-width:1.9}
+#welcome #nv-login #nv-email{
+  background:linear-gradient(160deg,#299766,#137c55 75%);color:#fff;
+  box-shadow:inset 0 1px 1px #ffffff57,0 6px 16px -4px #176f4f47;
+  border:1px solid #217b5317
+}
+#welcome #nv-login .nv-guest{
+  color:#245640;font-weight:590;background:#ffffffca;border:1px solid #d6e7dd;
+  box-shadow:0 2px 7px #21413106,inset 0 1px 0 white
+}
+.nv-glints{animation:nv-shimmer 3.2s ease-in-out infinite}
+@keyframes nv-shimmer{50%{opacity:.65}}
+@media(max-height:670px){
+  #welcome #nv-login{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  #welcome #nv-login footer{gap:10px}
+  #welcome #nv-login footer button{min-height:49px}
+}
+@media(max-height:540px) and (min-width:600px){
+  #welcome #nv-login{display:grid;max-width:850px;grid-template-columns:1fr 1fr;column-gap:24px;grid-template-rows:auto 1fr}
+  #welcome #nv-login header{grid-column:1/-1}
+  #welcome #nv-login .nv-center{padding:8px 0}
+  #welcome #nv-login .nv-art{width:clamp(110px,41dvh,202px);margin:0}
+}
+#welcome :is(.nv-guest,#nv-mode){font-size:15px;font-weight:600;color:#32634e;padding:0 12px;margin-top:11px}
+#welcome[data-step="4"] .nv-wash{
+  background-image:radial-gradient(ellipse 75% 56% at 88% 0%,#cbefe4aa,transparent),radial-gradient(ellipse 66% 54% at 9% 0%,#e0f2d9ba,transparent),linear-gradient(#f3fbf5,#fcfdfb 61%,#f5f9f6)!important
+}
+#welcome #nv-account{padding-inline:clamp(22px,6.2vw,36px)}
+#welcome #nv-account #nv-return{background:#ffffffb8;border:1px solid #fff;color:#173d2e}
+#nv-form{margin:auto;text-align:left;padding:clamp(14px,4dvh,52px) 0 clamp(18px,8dvh,92px);display:flex;flex-direction:column}
+.nv-signature{display:flex;align-items:center;justify-content:center;gap:.23em;font:900 clamp(37px,5.6dvh,46px)/1.1 var(--text-face);letter-spacing:-.045em;color:#102f24}
+.nv-signature img{height:.82em;width:.82em}
+#welcome #nv-form .nv-tag{text-align:center;color:#4c7561;font-size:24px;margin:5px 0 0}
+#welcome #nv-form h1{font-size:clamp(25px,3.4dvh,29px);margin:clamp(28px,5dvh,52px) 0 0;outline:none;color:#132d23}
+#welcome #nv-form label{font:620 14px/1.4 var(--ui-face);margin:19px 0 7px;color:#344d42}
+.nv-field{display:flex;align-items:center;min-height:54px;border-radius:16px;background:#ffffffeb;box-shadow:0 2px 7px #1a392208;border:1px solid #dbe6df;padding:0 0 0 16px;color:#688175;transition:box-shadow .18s,border-color .18s}
+.nv-field:focus-within{border-color:#388969;box-shadow:0 0 0 3px #2b926313}
+#welcome .nv-field svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#welcome #nv-form .nv-field input{min-width:0;flex:1;width:100%;height:50px;color:#17372a;background:none;border:0;border-radius:14px;box-shadow:none;padding:0 12px;outline:0}
+#welcome #nv-form input::placeholder{color:#89988f;font-size:15px}
+#welcome #nv-reveal{width:47px;flex:none}
+#nv-secret[type=password]+button .nv-slash{display:none}
+#nv-pear-tip{display:flex;align-items:center;gap:10px;margin:9px 0 0;scroll-margin-block:12px;animation:nv-rise .26s ease-out both}
+#nv-pear-tip .nv-tip-art{width:47px;height:50px;flex:none;overflow:visible}
+.nv-tip-hand{transform-origin:204px 151px;animation:nv-wave 2.4s ease-in-out 2}
+#welcome #nv-form #nv-error{position:relative;margin:0;padding:10px 14px;border-radius:15px;background:#e2f4e9;color:#175a40;font-size:14px;font-weight:570;line-height:1.5}
+#nv-error:before{content:"";position:absolute;left:-4px;top:calc(50% - 5px);width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+#welcome .nv-field:has([aria-invalid=true]){border-color:#398262;box-shadow:0 0 0 3px #35826112}
+#welcome #nv-error:empty{display:none}
+#welcome #nv-submit{margin-top:26px;background:linear-gradient(165deg,#26875d,#126c48);font-weight:690}
+#welcome .nv-switch-line{display:flex;justify-content:center;align-items:center;margin-top:10px;font-size:14px;color:#64766e}
+#welcome #nv-mode{margin:0;padding:0 4px;font-size:14px;font-weight:720;color:#126e48}
+#welcome #nv-form button:disabled{opacity:.6}
+@media(max-height:670px){
+ #nv-form{padding:9px 0 12px}
+ #welcome #nv-form h1{margin-top:21px}
+ #welcome #nv-form label{margin:13px 0 6px}
+ #welcome #nv-submit{margin-top:21px}
+}
+.nv-wash{position:absolute;inset:0;pointer-events:none;z-index:-1}
+#nv-intro article:not([hidden]),#nv-login:not([hidden]) .nv-center,#nv-account:not([hidden]) form{animation:nv-rise .53s cubic-bezier(.2,.85,.28,1) both}
+.nv-letter{transform-origin:150px 151px;animation:nv-hold 3.2s ease-in-out infinite}
+@keyframes nv-hold{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+.nv-wave{transform-origin:206px 150px;animation:nv-wave 2.9s ease-in-out infinite}
+.nv-bob{animation:nv-float 3s ease-in-out infinite}
+.nv-line{animation:nv-beam 1.7s ease-in-out alternate infinite}
+.nv-loupe{animation:nv-loupe 3.4s ease-in-out infinite}
+@keyframes nv-rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nv-wave{0%,36%,100%{transform:rotate(0)}9%,27%{transform:rotate(-19deg)}18%{transform:rotate(7deg)}}
+@keyframes nv-float{50%{transform:translateY(-5px)}}
+@keyframes nv-beam{from{transform:translateY(-17px)}to{transform:translateY(17px)}}
+@keyframes nv-loupe{50%{transform:translate(9px,4px)}}
+@media(max-height:625px){
+  #welcome{--art: min(44vw,32dvh)}
+  #welcome .nv-center{padding:10px 0 18px}
+  #welcome .nv-art{margin-bottom:8px}
+  #welcome .nv-steps{margin-top:6px}
+  #welcome .nv-layout{padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important;transition:none!important}}
+#nv-manage-code[hidden]{display:none!important}
+#welcome .nv-pass-row{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0;min-height:39px}
+#welcome #nv-form .nv-pass-row label{margin:0}
+#welcome #nv-forgot{font-size:14px;font-weight:630;color:#126e48;padding:0}
+#welcome #nv-recover-note{font-size:14px;line-height:1.65;color:#50665d;margin-top:10px}
+#welcome #nv-mail-area label{display:block}
+#welcome #nv-mail-area .nv-field{padding:0 5px}
+#welcome #nv-otp{letter-spacing:.16em}
+#welcome #nv-otp::placeholder{letter-spacing:0}
+#welcome #nv-send{color:#126e48;font-size:14px;font-weight:650}
+#welcome #nv-send{white-space:nowrap;padding:0 13px;background:#e9f6ee;border-radius:12px;min-height:40px}
+#nv-mail-status:not(:empty){color:#196342;font-size:13px;margin-top:9px}
+@media(max-height:720px){
+ #welcome #nv-form:has(#nv-mail-area:not([hidden])) .nv-tag{display:none}
+ #welcome #nv-form:has(#nv-mail-area:not([hidden])) h1{margin-top:14px}
+ #welcome #nv-form:has(#nv-mail-area:not([hidden])) .nv-signature{font-size:31px}
+}

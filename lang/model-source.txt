@@ -1,0 +1,2 @@
+https://raw.githubusercontent.com/naptha/tessdata/gh-pages/4.0.0/chi_sim.traineddata.gz
+SHA256 59388039851e4d1293d729c183fd8c1fa9bbbb959eed996e945024671e68c1d6
