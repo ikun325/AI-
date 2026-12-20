@@ -505,6 +505,10 @@
     return cloudEnabled;
   }
   async function refreshService(options = {}) {
+    if (document.documentElement.dataset.hosting === "static") {
+      dispatch("nuvia:service", { ...service, checked: false });
+      return { ...service, checked: false };
+    }
     try {
       const response = await fetch("/api/status", { cache: "no-store" });
       const status = await response.json();

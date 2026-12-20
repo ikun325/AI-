@@ -10,6 +10,7 @@
   const next=byId('nv-next'), wash=dialog.querySelector('.nv-wash');
   const meta=document.querySelector('meta[name="theme-color"]'), originalTheme=meta.content;
   const seen='nuvia.welcome.v1', colors=['#98B0FB','#DE98FA','#F69825','#98B0FB','#FFFFFF'];
+  const staticSite=document.documentElement.dataset.hosting==='static';
   const signedIn=!!accountPrefix;
   let current=0, animation=null, fromProfile=false, startX=null, register=true, pending=false;
   const prefersStill=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -60,7 +61,7 @@
     if(dialog.close)dialog.close();else dialog.removeAttribute('open');
   }
   function advance(){
-    if(current===2&&signedIn)finish();
+    if(current===2&&(signedIn||staticSite))finish();
     else if(current<3)scene(current+1);
   }
   function back(){
@@ -98,6 +99,7 @@
   intro.querySelector('img').draggable=false;
   byId('nv-replay').onclick=()=>open(0,true);
   const access=byId('nv-access');
+  access.hidden=staticSite;
   access.querySelector('.access-label').textContent=signedIn?'退出登录':'登录 / 注册';
   access.onclick=()=>{
     if(!signedIn){open(3,true);return;}
@@ -392,7 +394,7 @@
   try{first=localStorage.getItem(seen)!=='1';}catch(_){}
   const preview=new URL(location.href);
   const introPage=preview.searchParams.get('intro');
-  const previewStep=['1','2','3','4'].indexOf(introPage);
+  const previewStep=(staticSite?['1','2','3']:['1','2','3','4']).indexOf(introPage);
   if(previewStep>=0){
     first=true;
     preview.searchParams.delete('intro');
