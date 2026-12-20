@@ -1,6 +1,7 @@
 "use strict";
 
 const crypto = require("node:crypto");
+const WebSocket = require("ws");
 
 const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 const MAX_FRAME_BYTES = 2 * 1024 * 1024;
@@ -264,6 +265,8 @@ function attachRealtimeRelay(server, options) {
 
     try {
       upstream = new WebSocket(upstreamUrl, {
+        handshakeTimeout: 10000,
+        maxPayload: MAX_FRAME_BYTES,
         headers: {
           Authorization: `Bearer ${cfg.apiKey}`,
         },
@@ -300,7 +303,10 @@ function attachRealtimeRelay(server, options) {
       }
     });
 
-    upstream.addEventListener("error", () => {
+    upstream.on("error", (error) => {
+      // ws reports the HTTP status for failed upgrades. Avoid logging payloads or headers.
+      const status = /Unexpected server response: (\d{3})/.exec(error.message)?.[1];
+      console.warn("Realtime upstream error", error.code || (status ? "HTTP " + status : error.name));
       client.sendText(
         JSON.stringify({
           type: "error",
