@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-hosting="static">
+<html lang="zh-CN" data-hosting="static" data-api-base="https://nuvia-production-19723565.up.railway.app">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -19,28 +19,6 @@
     <link rel="stylesheet" href="brand.css" />
   </head>
   <body>
-    <svg
-      width="0"
-      height="0"
-      aria-hidden="true"
-      style="position: absolute; pointer-events: none"
-    >
-      <defs>
-        <filter
-          id="ink-illustration"
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          color-interpolation-filters="sRGB"
-        >
-          <feColorMatrix
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 0 -3 0 1"
-          />
-        </filter>
-      </defs>
-    </svg>
     <main class="app-shell" aria-label="Nuvia">
       <section class="page home-page" id="home-page" aria-label="首页">
         <header class="home-header">
@@ -92,7 +70,33 @@
               role="img"
               aria-label="黑白人物与手绘图标插画"
             >
-              <span class="hero-figure" aria-hidden="true"><span class="hero-art hero-art--runner"><img src="assets/reference-art.png" alt="" fetchpriority="high" /></span><svg class="hero-runner-head" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M14 21c2.2 4.7 5.4 5.4 8.5 5.2" stroke="#171923" stroke-width="1.8" stroke-linecap="round"/><path d="M5 13.5C5 7.4 9.8 3 15 3c5.2 0 9.6 3.8 9.6 9.4 0 5.6-4.2 11.2-10 11.2C9 23.6 5 19.2 5 13.5Z" fill="#fff" stroke="#171923" stroke-width="1.6"/><path d="M7.1 9.8C8 5.1 12.6 3.1 17 3.7c3.1.4 5.3 2 6.5 4.1" stroke="#171923" stroke-width="1.7" stroke-linecap="round"/><path d="M17.6 13.5h.1" stroke="#171923" stroke-width="2.3" stroke-linecap="round"/><path d="M18 18c1.3 1 2.7 1 3.6-.1" stroke="#171923" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              <span class="hero-figure" aria-hidden="true">
+                <svg class="hero-runner-svg" viewBox="0 0 172 134" fill="none" aria-hidden="true">
+                  <!-- Left outstretched arm & hand -->
+                  <path d="M67 57C52 67 36 74 16 74C11 74 9 77 11 80C13 83 20 84 26 83C42 81 56 77 69 70Z" fill="#fff" stroke="#171923" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 78h6M13 81h6" stroke="#171923" stroke-width="1.35" stroke-linecap="round"/>
+                  <!-- Right outstretched arm & hand -->
+                  <path d="M97 53C114 55 131 58 148 64C153 66 154 70 151 73C148 75 141 75 135 73C121 69 109 67 96 66Z" fill="#fff" stroke="#171923" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M144 67l6 1M142 70l6 1" stroke="#171923" stroke-width="1.35" stroke-linecap="round"/>
+                  <!-- Striding legs -->
+                  <path d="M69 78C56 89 43 103 33 121L46 125C55 110 66 99 81 90C96 95 109 104 121 124L134 117C122 97 107 84 91 75Z" fill="#fff" stroke="#171923" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Left sneaker -->
+                  <path d="M27 117L47 123L44 129C37 129 29 127 23 124C21 122 23 118 27 117Z" fill="#fff" stroke="#171923" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M33 118l-2 4M38 120l-2 4" stroke="#171923" stroke-width="1.3" stroke-linecap="round"/>
+                  <!-- Right sneaker -->
+                  <path d="M120 123L135 114L145 120C148 122 147 126 143 127L124 129Z" fill="#fff" stroke="#171923" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M136 118l-3 3M140 120l-3 3" stroke="#171923" stroke-width="1.3" stroke-linecap="round"/>
+                  <!-- Torso shirt -->
+                  <path d="M68 48C74 44 88 44 97 49L105 76C94 82 74 84 58 80L68 48Z" fill="#fff" stroke="#171923" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M77 50C80 57 86 64 98 70" stroke="#171923" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Neck & head -->
+                  <path d="M72 37c2.2 4.7 5.4 5.4 8.5 5.2" stroke="#171923" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M63 29.5C63 23.4 67.8 19 73 19c5.2 0 9.6 3.8 9.6 9.4 0 5.6-4.2 11.2-10 11.2-5.6 0-9.6-4.4-9.6-10.1Z" fill="#fff" stroke="#171923" stroke-width="1.6"/>
+                  <path d="M65.1 25.8C66 21.1 70.6 19.1 75 19.7c3.1.4 5.3 2 6.5 4.1" stroke="#171923" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M75.6 29.5h.1" stroke="#171923" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M76 34c1.3 1 2.7 1 3.6-.1" stroke="#171923" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </span>
             </div>
           </section>
           <div class="home-shortcuts">

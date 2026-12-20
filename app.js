@@ -717,7 +717,14 @@ function voiceInput() {
   }
 }
 
+function unlockAiIfNeeded() {
+  if (!window.NuviaRuntime?.getService().accessRequired) return false;
+  window.dispatchEvent(new Event("nuvia:unlock-ai"));
+  return true;
+}
+
 function openQuestion() {
+  if (unlockAiIfNeeded()) return;
   openSheet(
     "想了解什么？",
     `<p class="sheet-copy">可以聊聊镜头里的食品，或继续询问当前商品。</p><form id="question-form"><textarea class="sheet-input" id="question-input" aria-label="输入问题" placeholder="例如，这个配料表怎么看？" maxlength="120" required></textarea><button class="primary-button sheet-button" type="submit">发送问题 ${icon("arrowUpRight")}</button></form><p class="sheet-preview-notice">回答会结合当前食品资料，请以包装信息为准。</p>`,
@@ -848,9 +855,11 @@ document.addEventListener("click", (event) => {
       else toast("摄像头方向已切换，开启相机后生效");
     },
     "freeze-button": freezeFrame,
-    "realtime-call-toggle": () =>
-      window.NuviaRealtime?.toggle({ withCamera: true }),
+    "realtime-call-toggle": () => {
+      if (!unlockAiIfNeeded()) window.NuviaRealtime?.toggle({ withCamera: true });
+    },
     "mic-button": () => {
+      if (unlockAiIfNeeded()) return;
       if (window.NuviaRealtime?.isActive()) {
         window.NuviaRealtime.stop(false);
         return;

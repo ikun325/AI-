@@ -70,7 +70,7 @@
   }
   let llmConfigCache = null;
   function paintService() {
-    document.querySelector("#ai-service").textContent = "在线 AI";
+    document.querySelector("#ai-service").textContent = rt.getService().accessRequired ? "解锁 AI" : "AI 设置";
     const cloudToggle = document.querySelector("#cloud-enabled");
     if (cloudToggle) {
       cloudToggle.disabled = !rt.getService().enabled;
@@ -190,14 +190,31 @@
     }
   }
   function openService() {
-    if (document.documentElement.dataset.hosting === "static") {
+    const status = rt.getService();
+    if (status.accessRequired) {
       sheet(
-        "在线 AI",
-        '<p class="sheet-copy">请到完整版开启文字问答和拍照识别。</p><a class="primary-button sheet-button" href="https://nuvia-production-19723565.up.railway.app/#ai">打开 Nuvia 完整版 ↗</a>',
+        "解锁 AI",
+        `<p class="sheet-copy">输入体验码，开启文字问答和实时视频对话。</p>
+        <form id="cloud-access-form">
+          <label class="field-label" for="cloud-access-code">体验码</label>
+          <input class="single-input" type="password" id="cloud-access-code" name="code"
+            autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" required>
+          <p class="form-error" id="cloud-access-error" role="status"></p>
+          <button type="submit" class="sheet-button primary-button">开启 AI</button>
+        </form>`,
       );
       return;
     }
-    const status = rt.getService();
+    if (status.managed) {
+      sheet(
+        "AI 设置",
+        `<p class="sheet-copy" id="service-state">${esc(serviceDescription())}</p>
+        <label class="toggle-row"><span>开启在线识别、问答和实时通话</span><input id="cloud-enabled" type="checkbox" ${rt.isCloudEnabled() ? "checked" : ""} ${!status.enabled ? "disabled" : ""}></label>
+        <label class="toggle-row"><span>语音播报</span><input id="tts-enabled" type="checkbox" ${rt.state.tts ? "checked" : ""}></label>
+        ${action("stop-ai-answer", "停止当前回答与实时通话")}`,
+      );
+      return;
+    }
     const initialPreset = status.preset === "zhipu" ? "zhipu" : "dashscope";
     sheet(
       "AI 设置",
@@ -280,6 +297,36 @@
         applyPresetToForm(initialPreset);
       });
   }
+  window.addEventListener("nuvia:unlock-ai", openService);
+  document.addEventListener("submit", async (event) => {
+    const form = event.target;
+    if (form.id !== "cloud-access-form") return;
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    const error = form.querySelector("#cloud-access-error");
+    if (button.disabled) return;
+    button.disabled = true;
+    error.textContent = "";
+    try {
+      const apiBase = (document.documentElement.dataset.apiBase || "").replace(/\/+$/, "");
+      const response = await fetch(apiBase + "/api/access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: form.elements.code.value }),
+        cache: "no-store",
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "暂时无法开启 AI，请稍后再试。");
+      const updated = await rt.refreshService({ autoEnable: true });
+      if (!updated.enabled) throw new Error("AI 暂时无法连接，请稍后再试。");
+      if (form.isConnected && sheetDialog.open) sheetDialog.close();
+      toast("AI 已开启");
+    } catch (reason) {
+      error.textContent = reason instanceof TypeError ? "暂时无法连接服务，请稍后再试。" : reason.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
   function collectLlmFormPayload() {
     const form = document.querySelector("#llm-config-form");
     const preset = form?.dataset.preset || "dashscope";
